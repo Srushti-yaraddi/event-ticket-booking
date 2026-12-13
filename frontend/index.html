@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EventHub | Ticket Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>EventHub</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#booking">Book Tickets</a>
+        <a href="#my-bookings">My Bookings</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h2>Discover Events. Create Memories.</h2>
+    <p>Find and book tickets for exciting events near you.</p>
+    <a href="#events" class="btn">Explore Events</a>
+</section>
+
+<section id="events">
+    <h2>Upcoming Events</h2>
+
+    <input
+        type="text"
+        id="search"
+        placeholder="Search events..."
+    >
+
+    <div id="event-list" class="event-container">
+        Loading events...
+    </div>
+</section>
+
+<section id="booking">
+    <h2>Book Your Tickets</h2>
+
+    <form id="booking-form">
+
+        <label>Event ID</label>
+        <input type="number" id="event_id" required>
+
+        <label>Customer Name</label>
+        <input type="text" id="customer_name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="customer_email" required>
+
+        <label>Number of Tickets</label>
+        <input type="number"
+               id="number_of_tickets"
+               min="1"
+               required>
+
+        <button type="submit">Confirm Booking</button>
+    </form>
+
+    <p id="message"></p>
+</section>
+
+
+<!-- Admin: Add New Event -->
+<section id="add-event">
+    <h2>Add New Event</h2>
+
+    <form id="add-event-form">
+
+        <input type="text" id="event_code"
+            placeholder="Event Code (Example: EV002)" required>
+
+        <input type="text" id="event_name"
+            placeholder="Event Name" required>
+
+        <input type="text" id="event_venue"
+            placeholder="Venue" required>
+
+        <input type="text" id="event_category"
+            placeholder="Category" required>
+
+        <label for="event_date">Event Date and Time</label>
+        <input type="datetime-local" id="event_date" required>
+
+        <input type="number" id="event_price"
+            placeholder="Ticket Price" min="0" step="0.01" required>
+
+        <input type="number" id="event_seats"
+            placeholder="Available Seats" min="0" required>
+
+        <button type="submit">Add Event</button>
+
+    </form>
+
+    <div id="add-event-message"></div>
+</section>
+
+<!-- Admin: Update Event -->
+<section id="edit-event">
+    <h2>Update Event</h2>
+
+    <form id="edit-event-form">
+
+        <label>Event ID</label>
+        <input type="number" id="edit-event-id"
+            placeholder="Enter Event ID" required>
+
+        <label>Event Code</label>
+        <input type="text" id="edit-event-code" required>
+
+        <label>Event Name</label>
+        <input type="text" id="edit-event-name" required>
+
+        <label>Venue</label>
+        <input type="text" id="edit-event-venue" required>
+
+        <label>Category</label>
+        <input type="text" id="edit-event-category" required>
+
+        <label>Event Date and Time</label>
+        <input type="datetime-local" id="edit-event-date" required>
+
+        <label>Ticket Price</label>
+        <input type="number" id="edit-event-price"
+            min="0" step="0.01" required>
+
+        <label>Available Seats</label>
+        <input type="number" id="edit-event-seats"
+            min="0" required>
+
+        <button type="submit">Update Event</button>
+
+    </form>
+
+    <div id="edit-event-message"></div>
+</section>
+
+<section id="my-bookings">
+    <h2>My Bookings</h2>
+    <button id="load-bookings">View Bookings</button>
+    <div id="booking-list"></div>
+</section>
+
+<footer>
+    <p>© 2026 EventHub | Event Ticket Booking System</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
